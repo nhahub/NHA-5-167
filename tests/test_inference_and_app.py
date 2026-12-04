@@ -10,7 +10,7 @@ APP_FILE = str(Path(__file__).resolve().parent.parent / "app" / "streamlit_app.p
 
 
 def test_image_inference_integration(tmp_path: Path) -> None:
-    sample_img = Path("data/samples/sample_traffic_frame.jpg")
+    sample_img = Path("data/samples/traffic_sample_01.jpg")
     if not sample_img.exists():
         sample_dir = Path("data/processed/images/test")
         candidates = sorted(sample_dir.glob("*.jpg"))
