@@ -1,0 +1,630 @@
+{
+  "run_id": "cycle1_yolov8n_val",
+  "timestamp_utc": "2026-12-03T19:21:03.805268+00:00",
+  "dataset_dir": "data\\processed",
+  "split": "val",
+  "model_weights": "yolov8n.pt",
+  "device": "cuda:0",
+  "imgsz": 640,
+  "confidence_threshold": 0.25,
+  "iou_nms_threshold": 0.45,
+  "iou_match_threshold": 0.5,
+  "images_evaluated": 64,
+  "total_ground_truths": 503,
+  "total_predictions": 316,
+  "precision": 0.7785,
+  "recall": 0.4891,
+  "f1": 0.6007,
+  "map50": 0.5901,
+  "map50_95": 0.3784,
+  "classes_with_gt": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "traffic light",
+    "stop sign"
+  ],
+  "classes_without_gt": [],
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "person",
+      "ground_truth_count": 209,
+      "prediction_count": 152,
+      "tp": 123,
+      "fp": 29,
+      "fn": 86,
+      "precision": 0.8092,
+      "recall": 0.5885,
+      "f1": 0.6814,
+      "ap50": 0.7081,
+      "ap50_95": 0.4407
+    },
+    {
+      "class_id": 1,
+      "class_name": "bicycle",
+      "ground_truth_count": 19,
+      "prediction_count": 12,
+      "tp": 10,
+      "fp": 2,
+      "fn": 9,
+      "precision": 0.8333,
+      "recall": 0.5263,
+      "f1": 0.6452,
+      "ap50": 0.4965,
+      "ap50_95": 0.2663
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "ground_truth_count": 148,
+      "prediction_count": 89,
+      "tp": 68,
+      "fp": 21,
+      "fn": 80,
+      "precision": 0.764,
+      "recall": 0.4595,
+      "f1": 0.5738,
+      "ap50": 0.5548,
+      "ap50_95": 0.3244
+    },
+    {
+      "class_id": 3,
+      "class_name": "motorcycle",
+      "ground_truth_count": 23,
+      "prediction_count": 13,
+      "tp": 11,
+      "fp": 2,
+      "fn": 12,
+      "precision": 0.8462,
+      "recall": 0.4783,
+      "f1": 0.6111,
+      "ap50": 0.6937,
+      "ap50_95": 0.3673
+    },
+    {
+      "class_id": 4,
+      "class_name": "bus",
+      "ground_truth_count": 17,
+      "prediction_count": 13,
+      "tp": 9,
+      "fp": 4,
+      "fn": 8,
+      "precision": 0.6923,
+      "recall": 0.5294,
+      "f1": 0.6,
+      "ap50": 0.7602,
+      "ap50_95": 0.6011
+    },
+    {
+      "class_id": 5,
+      "class_name": "truck",
+      "ground_truth_count": 32,
+      "prediction_count": 14,
+      "tp": 8,
+      "fp": 6,
+      "fn": 24,
+      "precision": 0.5714,
+      "recall": 0.25,
+      "f1": 0.3478,
+      "ap50": 0.3717,
+      "ap50_95": 0.2894
+    },
+    {
+      "class_id": 6,
+      "class_name": "traffic light",
+      "ground_truth_count": 43,
+      "prediction_count": 18,
+      "tp": 12,
+      "fp": 6,
+      "fn": 31,
+      "precision": 0.6667,
+      "recall": 0.2791,
+      "f1": 0.3934,
+      "ap50": 0.4572,
+      "ap50_95": 0.181
+    },
+    {
+      "class_id": 7,
+      "class_name": "stop sign",
+      "ground_truth_count": 12,
+      "prediction_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.4167,
+      "f1": 0.5882,
+      "ap50": 0.6788,
+      "ap50_95": 0.5572
+    }
+  ],
+  "confusion_matrix_labels": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "traffic light",
+    "stop sign",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      123,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      86
+    ],
+    [
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    [
+      0,
+      0,
+      68,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80
+    ],
+    [
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      9,
+      1,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      2,
+      8,
+      0,
+      0,
+      24
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      31
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      7
+    ],
+    [
+      29,
+      2,
+      18,
+      2,
+      2,
+      5,
+      6,
+      0,
+      0
+    ]
+  ],
+  "fp_cause_breakdown": {
+    "small_background_false_alarm": 16,
+    "background_false_alarm": 23,
+    "localization_or_duplicate": 22,
+    "class_confusion": 9
+  },
+  "fn_cause_breakdown": {
+    "small_or_distant_object": 178,
+    "missed_object": 34,
+    "poor_localization_below_iou": 36,
+    "misclassified_as_other_class": 9
+  },
+  "error_examples": [
+    {
+      "error_type": "false_positive",
+      "image_name": "000000009769.jpg",
+      "class_name": "car",
+      "confidence": 0.496,
+      "bbox": [
+        492.9,
+        237.8,
+        532.0,
+        260.3
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_background_false_alarm"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000009769.jpg",
+      "class_name": "person",
+      "confidence": null,
+      "bbox": [
+        310.9,
+        203.5,
+        350.5,
+        241.9
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000009769.jpg",
+      "class_name": "person",
+      "confidence": null,
+      "bbox": [
+        252.3,
+        200.4,
+        300.5,
+        235.6
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "missed_object"
+    },
+    {
+      "error_type": "false_positive",
+      "image_name": "000000033221.jpg",
+      "class_name": "truck",
+      "confidence": 0.2861,
+      "bbox": [
+        36.2,
+        94.8,
+        175.8,
+        189.9
+      ],
+      "max_iou_same_class": 0.1454,
+      "likely_cause": "background_false_alarm"
+    },
+    {
+      "error_type": "false_positive",
+      "image_name": "000000033221.jpg",
+      "class_name": "car",
+      "confidence": 0.2665,
+      "bbox": [
+        20.6,
+        157.2,
+        56.5,
+        171.3
+      ],
+      "max_iou_same_class": 0.4527,
+      "likely_cause": "localization_or_duplicate"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000033221.jpg",
+      "class_name": "car",
+      "confidence": null,
+      "bbox": [
+        19.5,
+        158.8,
+        42.0,
+        169.8
+      ],
+      "max_iou_same_class": 0.4527,
+      "likely_cause": "poor_localization_below_iou"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000033221.jpg",
+      "class_name": "person",
+      "confidence": null,
+      "bbox": [
+        348.8,
+        158.5,
+        366.4,
+        192.5
+      ],
+      "max_iou_same_class": 0.0247,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000033221.jpg",
+      "class_name": "person",
+      "confidence": null,
+      "bbox": [
+        304.4,
+        151.7,
+        310.4,
+        171.0
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000033221.jpg",
+      "class_name": "truck",
+      "confidence": null,
+      "bbox": [
+        127.2,
+        146.4,
+        190.2,
+        187.9
+      ],
+      "max_iou_same_class": 0.1454,
+      "likely_cause": "missed_object"
+    },
+    {
+      "error_type": "false_positive",
+      "image_name": "000000044590.jpg",
+      "class_name": "motorcycle",
+      "confidence": 0.6828,
+      "bbox": [
+        4.4,
+        119.7,
+        122.6,
+        194.2
+      ],
+      "max_iou_same_class": 0.4568,
+      "likely_cause": "localization_or_duplicate"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "car",
+      "confidence": null,
+      "bbox": [
+        573.0,
+        78.1,
+        640.0,
+        134.3
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "missed_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "person",
+      "confidence": null,
+      "bbox": [
+        610.8,
+        85.3,
+        621.9,
+        139.9
+      ],
+      "max_iou_same_class": 0.4085,
+      "likely_cause": "poor_localization_below_iou"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "motorcycle",
+      "confidence": null,
+      "bbox": [
+        52.6,
+        137.8,
+        120.9,
+        192.2
+      ],
+      "max_iou_same_class": 0.4228,
+      "likely_cause": "poor_localization_below_iou"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "motorcycle",
+      "confidence": null,
+      "bbox": [
+        275.7,
+        126.4,
+        291.3,
+        165.6
+      ],
+      "max_iou_same_class": 0.2312,
+      "likely_cause": "poor_localization_below_iou"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "motorcycle",
+      "confidence": null,
+      "bbox": [
+        404.8,
+        120.0,
+        442.9,
+        152.0
+      ],
+      "max_iou_same_class": 0.0715,
+      "likely_cause": "missed_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "motorcycle",
+      "confidence": null,
+      "bbox": [
+        485.1,
+        113.7,
+        535.0,
+        144.2
+      ],
+      "max_iou_same_class": 0.0474,
+      "likely_cause": "missed_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000044590.jpg",
+      "class_name": "motorcycle",
+      "confidence": null,
+      "bbox": [
+        5.4,
+        120.1,
+        60.2,
+        195.9
+      ],
+      "max_iou_same_class": 0.4568,
+      "likely_cause": "poor_localization_below_iou"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000061268.jpg",
+      "class_name": "traffic light",
+      "confidence": null,
+      "bbox": [
+        544.5,
+        199.0,
+        566.5,
+        235.9
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000061268.jpg",
+      "class_name": "traffic light",
+      "confidence": null,
+      "bbox": [
+        445.8,
+        139.9,
+        461.3,
+        156.9
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000061268.jpg",
+      "class_name": "traffic light",
+      "confidence": null,
+      "bbox": [
+        135.7,
+        241.6,
+        147.4,
+        253.0
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000061268.jpg",
+      "class_name": "traffic light",
+      "confidence": null,
+      "bbox": [
+        467.5,
+        136.2,
+        484.3,
+        152.0
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000071877.jpg",
+      "class_name": "traffic light",
+      "confidence": null,
+      "bbox": [
+        0.0,
+        182.7,
+        8.3,
+        209.6
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_positive",
+      "image_name": "000000076416.jpg",
+      "class_name": "traffic light",
+      "confidence": 0.6104,
+      "bbox": [
+        574.4,
+        110.8,
+        608.7,
+        228.3
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "background_false_alarm"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000076416.jpg",
+      "class_name": "bicycle",
+      "confidence": null,
+      "bbox": [
+        84.5,
+        283.6,
+        113.4,
+        308.8
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "small_or_distant_object"
+    },
+    {
+      "error_type": "false_negative",
+      "image_name": "000000076416.jpg",
+      "class_name": "person",
+      "confidence": null,
+      "bbox": [
+        470.1,
+        264.9,
+        510.1,
+        306.6
+      ],
+      "max_iou_same_class": 0.0,
+      "likely_cause": "missed_object"
+    }
+  ],
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.10",
+    "cpu_cores": 16,
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_vram_mb": 4095.5
+  }
+}

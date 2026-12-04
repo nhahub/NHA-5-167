@@ -1,0 +1,26 @@
+{
+  "weights": "yolo11n.pt",
+  "device": "cuda:0",
+  "imgsz": 640,
+  "confidence": 0.25,
+  "warmup_runs": 5,
+  "timed_runs": 30,
+  "sample_image": "000000009769.jpg",
+  "mean_latency_ms": 25.207,
+  "p50_latency_ms": 23.703,
+  "p95_latency_ms": 34.346,
+  "min_latency_ms": 18.714,
+  "max_latency_ms": 42.774,
+  "processed_fps": 39.67,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.10",
+    "cpu_cores": 16,
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_vram_mb": 4095.5
+  },
+  "run_id": "cycle2_yolo11n_val",
+  "split": "val"
+}

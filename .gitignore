@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Large model weights & datasets (keep small config/docs)
+*.pt
+*.onnx
+*.engine
+*.weights
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+models/*.pt
+models/*.onnx
+
+# Generated temporary runtime uploads & derived third-party COCO image outputs
+tmp/
+runs/
+.ultralytics/
+outputs/evaluations/*_error_examples/
+outputs/samples/test_batch/
+*.mp4
+!data/samples/car-detection.mp4
+!outputs/samples/annotated_car-detection.mp4
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+.aws/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep generated inference outputs out of Git
+outputs/samples/
+!data/samples/13275193-hd_1920_1080_60fps.mp4

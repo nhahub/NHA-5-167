@@ -1,0 +1,15 @@
+# Pinned Python dependencies verified on Python 3.14.10
+# Note: For CUDA support on Windows/Linux, install torch/torchvision from the PyTorch CUDA wheel index:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+ultralytics==8.4.225
+streamlit==1.68.0
+opencv-python-headless==5.1.0.95
+plotly==7.2.0
+pandas==3.1.2
+numpy==2.5.4
+pillow==13.0.0
+pyyaml==6.0.4
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pytest==9.2.0
+httpx==0.29.0

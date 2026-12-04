@@ -1,0 +1,14 @@
+# AWS ECS / Docker CPU deployment dependencies
+# Torch CPU wheels keep the container image lean (~1.8 GB vs ~6 GB CUDA image).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6.0
+torchvision>=0.21.0
+ultralytics>=8.3.0
+streamlit>=1.45.0
+opencv-python-headless>=4.10.0
+plotly>=5.24.0
+pandas>=2.2.0
+numpy>=2.0.0
+pillow>=11.0.0
+pyyaml>=6.0.2
+scikit-learn>=1.5.0
