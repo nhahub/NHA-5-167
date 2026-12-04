@@ -10,12 +10,21 @@ APP_FILE = str(Path(__file__).resolve().parent.parent / "app" / "streamlit_app.p
 
 
 def test_image_inference_integration(tmp_path: Path) -> None:
-    sample_img = Path("data/samples/traffic_sample_01.jpg")
-    if not sample_img.exists():
-        sample_dir = Path("data/processed/images/test")
-        candidates = sorted(sample_dir.glob("*.jpg"))
-        assert candidates, "Expected sample image in data/samples/ or data/processed/images/test"
-        sample_img = candidates[0]
+    sample_dir = Path("data/samples")
+    candidates = sorted(
+        path
+        for path in sample_dir.glob("*")
+        if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+    )
+    if not candidates:
+        processed_dir = Path("data/processed/images/test")
+        candidates = sorted(
+            path
+            for path in processed_dir.glob("*")
+            if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+        )
+    assert candidates, "Expected an image in data/samples/ or data/processed/images/test"
+    sample_img = candidates[0]
 
     detector = load_detector("configs/default.yaml", weights="yolov8n.pt", device="cpu")
     out_img = tmp_path / "annotated.jpg"
