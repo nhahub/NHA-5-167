@@ -122,3 +122,9 @@ Delete resources in reverse order so no billable ALB, NAT Gateway, or ECS tasks 
 3. **Load Balancer & Target Group:** Delete the ALB, its Target Group, and custom Security Groups.
 4. **ECR Repository:** Delete repository `traffic-vision` (check "Force delete" to remove pushed images).
 5. **CloudWatch Logs:** Delete log group `/ecs/traffic-vision`.
+
+## 8. Deployed CloudFront HTTPS & Cost-Control Scripts
+
+- **Live HTTPS Endpoint:** `https://dkogcu074pqv6.cloudfront.net` (Amazon CloudFront with `redirect-to-https`, `Managed-CachingDisabled`, and `Managed-AllViewer` forwarding to `traffic-vision-alb` + ECS Fargate `1 vCPU / 4 GB`).
+- **Pause Compute & ALB (`$0.00/hr` idle):** Run `.\scripts\aws_stop.ps1` (removes the ECS service, ALB, and Target Group while preserving ECR and CloudFront).
+- **Resume on Same HTTPS URL (~3 min):** Run `.\scripts\aws_start.ps1` (recreates Target Group, ALB, syncs CloudFront origin, and starts ECS Fargate).
