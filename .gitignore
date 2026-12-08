@@ -29,6 +29,7 @@ Antigravity_Professional_Delivery/
 outputs/evaluations/*_error_examples/
 outputs/samples/test_batch/
 *.mp4
+!data/samples/car-detection.mp4
 
 # Secrets & environment
 .env
