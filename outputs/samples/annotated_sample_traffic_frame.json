@@ -1,0 +1,46 @@
+{
+  "source_name": "sample_traffic_frame.jpg",
+  "image_width": 768,
+  "image_height": 432,
+  "inference_ms": 3010.714,
+  "model_weights": "yolo11s.pt",
+  "device": "cuda:0",
+  "confidence_threshold": 0.25,
+  "imgsz": 640,
+  "total_detections": 2,
+  "class_counts": {
+    "car": 1,
+    "person": 1
+  },
+  "annotated_image_path": "outputs\\samples\\annotated_sample_traffic_frame.jpg",
+  "detections": [
+    {
+      "frame_index": null,
+      "class_id": 2,
+      "source_model_class_id": 2,
+      "class_name": "car",
+      "confidence": 0.2984,
+      "safety_critical": false,
+      "x1": 140.94,
+      "y1": 0.32,
+      "x2": 270.83,
+      "y2": 116.21,
+      "width": 129.89,
+      "height": 115.89
+    },
+    {
+      "frame_index": null,
+      "class_id": 0,
+      "source_model_class_id": 0,
+      "class_name": "person",
+      "confidence": 0.2902,
+      "safety_critical": true,
+      "x1": 328.35,
+      "y1": 367.61,
+      "x2": 494.24,
+      "y2": 431.76,
+      "width": 165.89,
+      "height": 64.15
+    }
+  ]
+}
