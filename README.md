@@ -153,7 +153,7 @@ python -c "from ultralytics import YOLO; [YOLO(m) for m in ('yolo11s.pt', 'yolov
 streamlit run app/streamlit_app.py
 
 # Single image inference
-python scripts/run_inference.py --source data/samples/traffic_sample_01.jpg --output-dir outputs/samples
+python scripts/run_inference.py --source data/samples/pexels-hoangquan-4677029.jpg --output-dir outputs/samples
 
 # Uploaded/local video inference
 python scripts/run_inference.py --source data/samples/13275193-hd_1920_1080_60fps.mp4 --max-frames 120 --output-dir outputs/samples
@@ -186,10 +186,26 @@ Full cycle comparisons (Cycles 1–4), per-class tables, confusion matrices, and
 
 ## 6. Dataset Attribution, AWS Deployment & Limitations
 
-- **Attribution:** COCO 2017 `val2017` annotations are **CC BY 4.0** (COCO Consortium; images subject to Flickr Creative Commons / COCO Terms of Use). Sample media [data/samples/13275193-hd_1920_1080_60fps.mp4](data/samples/13275193-hd_1920_1080_60fps.mp4) and [data/samples/traffic_sample_01.jpg](data/samples/traffic_sample_01.jpg) come from `intel-iot-devkit/sample-videos` under **CC BY 4.0**. See [docs/dataset_and_licensing.md](docs/dataset_and_licensing.md).
-- **AWS ECR & ECS Preparation:** Containerized via [Dockerfile](Dockerfile) (`0.0.0.0:8501`, health check `/_stcore/health`) and [.dockerignore](.dockerignore). Step-by-step Amazon ECR, ECS Fargate (CPU demo) vs. EC2 GPU trade-offs, IAM, CloudWatch Logs, and cleanup instructions are in [docs/aws_deployment.md](docs/aws_deployment.md).
+- **Attribution:** COCO 2017 `val2017` annotations are **CC BY 4.0** (COCO Consortium; images subject to Flickr Creative Commons / COCO Terms of Use). Sample media in `data/samples/` (`pexels-hoangquan-4677029.jpg`, `13275193-hd_1920_1080_60fps.mp4`, `traffic_sample_01.jpg`, `traffic_sample_02.jpg`) are used for local and cloud demonstration. See [docs/dataset_and_licensing.md](docs/dataset_and_licensing.md).
+- **Live AWS Cloud Deployment (ECR + ECS Fargate + ALB + CloudFront HTTPS):**
+  - **Live HTTPS URL:** https://dkogcu074pqv6.cloudfront.net (health check: `/_stcore/health`)
+  - **Container & Packaging:** [Dockerfile](Dockerfile) (`0.0.0.0:8501`, health check `/_stcore/health`) and [.dockerignore](.dockerignore)
+  - **Cloud Stack:** Amazon ECR (`traffic-vision:latest`) → Amazon ECS Fargate (`1 vCPU / 4 GB`, `us-east-1`) → Application Load Balancer (sticky sessions) → Amazon CloudFront (`redirect-to-https`, `Managed-CachingDisabled` + `Managed-AllViewer`) → CloudWatch Logs (`/ecs/traffic-vision`)
+  - **Cost-Control Automation:** Use [scripts/aws_stop.ps1](scripts/aws_stop.ps1) to scale down/remove compute & ALB (`$0.00/hr` idle) and [scripts/aws_start.ps1](scripts/aws_start.ps1) to bring the stack back online on the same HTTPS URL. See [docs/aws_deployment.md](docs/aws_deployment.md).
 - **Known Limitations:**
   - Single-frame camera snapshots (`st.camera_input`) and post-upload video processing only; no continuous live streaming.
   - Small/distant objects account for `125/187` false negatives on the test split at `640px`.
   - Class imbalance: `stop sign` (`11` test boxes), `bus` (`16`), and `bicycle` (`19`) have fewer test instances than `person` (`212`) and `car` (`148`).
   - **Repository License:** No top-level `LICENSE` file has been added yet; choose and add an explicit open-source license before public release.
+
+## 7. Documentation & Deliverables Index
+
+- [Project Metadata](PROJECT_METADATA.json)
+- [System Architecture](docs/architecture.md)
+- [Dataset & Licensing](docs/dataset_and_licensing.md)
+- [Evaluation & Benchmark Report](docs/evaluation_report.md)
+- [AWS ECR & ECS Deployment Guide](docs/aws_deployment.md)
+- [Source-Brief Traceability Checklist](docs/submission_checklist.md)
+- [DEPI Submission Deliverables](docs/submissions/README.md) ([Proposal DOCX](docs/submissions/Project_Proposal_Traffic_Safety_Vision.docx) · [Technical Documentation DOCX](docs/submissions/Technical_Project_Documentation.docx))
+- [Presentation Deck (12-Slide PPTX)](presentation/Traffic_Safety_Vision_Presentation.pptx)
+- [Project Infographic (2560x1440 PNG)](infographic/Traffic_Safety_Vision_Infographic.png) · [Infographic README](infographic/README.md)
