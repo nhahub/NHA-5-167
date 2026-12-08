@@ -37,8 +37,9 @@ outputs/samples/test_batch/
 *.key
 .aws/
 
-# OS / IDE
+# OS / IDE / Office temp locks
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+~$*
