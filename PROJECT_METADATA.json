@@ -1,0 +1,27 @@
+{
+  "project": "Traffic & Safety Vision — Real-Time Traffic and Safety Object Detection",
+  "initiative": "Digital Egypt Pioneers Initiative (DEPI) — Round 5",
+  "company": "Skills Dynamix",
+  "track": "AI & Data Science",
+  "group_code": "ONL5_AIS8_S1",
+  "supervisor": "Samira Khalaf",
+  "team": [
+    {
+      "name": "Ahmed Mohamed Abdul Salam Mansour",
+      "role": "Team Leader — System Architecture, Streamlit UI, Testing/CI, AWS Packaging"
+    },
+    {
+      "name": "Gasser Waled Ahmed Ali",
+      "role": "Dataset Engineering, YOLO Model Selection, Build-and-Improve Cycles, Evaluation & Benchmarks"
+    }
+  ],
+  "default_model": "yolo11s.pt",
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "imgsz": 640,
+  "ui": "Streamlit",
+  "container": "Docker",
+  "aws_target": ["Amazon ECR", "Amazon ECS (Fargate CPU / EC2 GPU)", "Application Load Balancer", "Amazon CloudWatch Logs"],
+  "secrets_included": false,
+  "note": "Account-specific AWS IDs and credentials are omitted; deployment is documented for manual user execution."
+}
