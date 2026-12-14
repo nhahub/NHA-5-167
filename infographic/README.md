@@ -30,7 +30,7 @@
 | 2 | **Dataset & Curation** | 450-image stratified COCO 2017 `val2017` subset (`3,243` bounding boxes; `train=323`, `val=64`, `test=63`, `split_seed=42`, zero cross-split leakage). |
 | 3 | **Model Selection (Val)** | Build-and-improve validation comparison across Cycles 1–4 (`yolov8n.pt`, `yolo11n.pt`, `yolo11s.pt`, fine-tuned `yolo11n`), selecting `yolo11s.pt` (`mAP@50 = 0.6403`). |
 | 4 | **Held-Out Test Evaluation** | `yolo11s.pt` on `test` (`63` images / `507` boxes): `mAP@50 = 71.49%` (`+9.82%` over `yolov8n.pt`), `Precision = 82.05%`, `Recall = 63.12%`, `F1 = 71.35%`, `mAP@50-95 = 50.20%`. |
-| 5 | **Inference, Eval & Verification** | 5-stage workflow plus warmup-separated benchmarks (`49.68 FPS` / `20.13 ms` CUDA; `8.99 FPS` / `111.23 ms` CPU), live HD media E2E results, and `pytest` (`22 passed, 1 skipped`). |
-| 6 | **Operations Console & AWS** | Streamlit 4-view console packaged in Docker (port `8501`, `/_stcore/health`) with AWS ECR, ECS Fargate + ALB + CloudFront HTTPS, and CloudWatch logs. |
-| 7 | **Technology Stack** | `Python 3.11+`, `YOLO11s`, `PyTorch`, `OpenCV`, `Streamlit`, `Plotly`, `pytest`, `Docker / AWS`. |
+| 5 | **Inference, Eval & Verification** | 5-stage workflow plus warmup-separated benchmarks (`49.68 FPS` / `20.13 ms` CUDA; `8.99 FPS` / `111.23 ms` CPU), live HD media E2E results, and `pytest` (`23 passed, 0 skipped`). |
+| 6 | **Full AWS Cloud Architecture** | `CodeBuild -> Amazon ECR (scanOnPush)` -> `ECS Fargate (1 vCPU / 4 GB, ecs-sg:8501)` -> `ALB (Sticky Sessions, /_stcore/health)` -> `CloudFront HTTPS` (`https://dkogcu074pqv6.cloudfront.net`), plus `IAM`, `CloudWatch (7d)`, and `aws_stop/start.ps1`. |
+| 7 | **Technology Stack** | `Python 3.12`, `YOLO11s`, `PyTorch`, `OpenCV`, `Streamlit`, `Docker / ECR`, `ECS Fargate`, `CloudFront`, `CloudWatch`, `Pytest / CI`. |
 | 8 | **Project Team** | Supervisor Samira Khalaf; Ahmed Mohamed Abdul Salam Mansour (Team Lead) and Gasser Waled Ahmed Ali. |
