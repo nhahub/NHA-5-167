@@ -14,7 +14,9 @@ def build_dashboard_css() -> str:
     .block-container {
         padding-top: 1.5rem;
         padding-bottom: 2.5rem;
-        max-width: 1380px;
+        padding-left: 1.75rem;
+        padding-right: 1.75rem;
+        max-width: 100%;
     }
     /* Header banner */
     .tv-hero {
@@ -66,15 +68,17 @@ def build_dashboard_css() -> str:
         letter-spacing: 0.04em;
         color: #94A3B8;
         margin-bottom: 0.25rem;
+        word-break: normal;
+        overflow-wrap: normal;
+        white-space: normal;
     }
     .tv-card-value {
-        font-size: clamp(1.1rem, 1.35vw, 1.42rem);
+        font-size: clamp(0.95rem, 1.15vw, 1.32rem);
         font-weight: 700;
         color: #F8FAFC;
         line-height: 1.25;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
     .tv-card-sub {
         font-size: 0.78rem;
@@ -88,6 +92,17 @@ def build_dashboard_css() -> str:
         border-radius: 10px;
         padding: 1rem 1.2rem;
         margin-bottom: 1rem;
+    }
+    /* Prevent KPI metrics and buttons from truncating at desktop/narrow widths */
+    [data-testid="stMetricValue"] {
+        font-size: clamp(1.1rem, 1.4vw, 1.6rem) !important;
+    }
+    [data-testid="stMetricLabel"] {
+        font-size: 0.84rem !important;
+    }
+    .stButton button, .stDownloadButton button {
+        white-space: normal !important;
+        line-height: 1.25 !important;
     }
     /* Responsive adjustments for mobile viewports */
     @media (max-width: 768px) {

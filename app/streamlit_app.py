@@ -309,7 +309,7 @@ def _display_image_analysis(
         st.image(orig_rgb, width="stretch")
     with col2:
         st.caption(
-            f"Annotated Output · {result.total_detections} objects · {result.inference_ms:.1f} ms"
+            f"Annotated ({result.total_detections} objs, {result.inference_ms:.0f} ms)"
         )
         st.image(ann_rgb, width="stretch")
 
@@ -547,7 +547,13 @@ def render_analyze_view(
                 st.session_state["last_video_bytes"] = vid_bytes
                 st.session_state["last_video_filename"] = vid_path_obj.name
             if st.session_state.get("last_video_bytes"):
-                st.video(st.session_state["last_video_bytes"])
+                vbytes: bytes = st.session_state["last_video_bytes"]
+                if b"avc1" in vbytes[:4096] or b"H264" in vbytes[:4096]:
+                    st.video(vbytes)
+                else:
+                    st.caption(
+                        "Annotated MP4 generated (`mp4v` codec). Preview the keyframes above or download the full annotated MP4 below."
+                    )
                 d1, d2, d3 = st.columns(3)
                 d1.download_button(
                     "Download Annotated MP4",
@@ -712,12 +718,14 @@ def render_evaluation_view(
                     y=["precision", "recall", "f1", "ap50"],
                     barmode="group",
                     template="plotly_dark",
-                    title="Per-Class Metrics (Classes with GT Instances in Split)",
+                    title="Per-Class Metrics (Active GT Classes)",
                 )
                 fig_cls.update_layout(
                     paper_bgcolor="#111A2E",
                     plot_bgcolor="#0B1220",
-                    height=360,
+                    height=380,
+                    margin=dict(t=72, l=16, r=16, b=36),
+                    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
                 )
                 st.plotly_chart(fig_cls, width="stretch")
             st.dataframe(df_cls, width="stretch", hide_index=True)
@@ -737,13 +745,14 @@ def render_evaluation_view(
                 )
             )
             fig_cm.update_layout(
-                title="Confusion Matrix (Rows: Ground Truth, Cols: Predicted)",
+                title="Confusion Matrix (GT vs Predicted)",
                 xaxis_title="Predicted",
                 yaxis_title="Ground Truth",
                 template="plotly_dark",
                 paper_bgcolor="#111A2E",
                 plot_bgcolor="#0B1220",
                 height=420,
+                margin=dict(t=64, l=16, r=16, b=36),
             )
             st.plotly_chart(fig_cm, width="stretch")
 
