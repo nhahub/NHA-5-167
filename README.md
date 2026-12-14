@@ -190,8 +190,8 @@ Full cycle comparisons (Cycles 1–4), per-class tables, confusion matrices, and
 - **Live AWS Cloud Deployment (ECR + ECS Fargate + ALB + CloudFront HTTPS):**
   - **Live HTTPS URL:** https://dkogcu074pqv6.cloudfront.net (health check: `/_stcore/health`)
   - **Container & Packaging:** [Dockerfile](Dockerfile) (`0.0.0.0:8501`, health check `/_stcore/health`) and [.dockerignore](.dockerignore)
-  - **Cloud Stack:** Amazon ECR (`traffic-vision:latest`) → Amazon ECS Fargate (`1 vCPU / 4 GB`, `us-east-1`) → Application Load Balancer (sticky sessions) → Amazon CloudFront (`redirect-to-https`, `Managed-CachingDisabled` + `Managed-AllViewer`) → CloudWatch Logs (`/ecs/traffic-vision`)
-  - **Cost-Control Automation:** Use [scripts/aws_stop.ps1](scripts/aws_stop.ps1) to scale down/remove compute & ALB (`$0.00/hr` idle) and [scripts/aws_start.ps1](scripts/aws_start.ps1) to bring the stack back online on the same HTTPS URL. See [docs/aws_deployment.md](docs/aws_deployment.md).
+  - **Cloud Stack:** AWS CodeBuild (temporary image build) → Amazon ECR (`traffic-vision:latest`, `scanOnPush=true`) → Amazon ECS Fargate (`1 vCPU / 4 GB`, `us-east-1`, `ecs-sg:8501` isolated behind ALB) → Application Load Balancer (sticky sessions) → Amazon CloudFront (`redirect-to-https`, `Managed-CachingDisabled` + `Managed-AllViewer`) → CloudWatch Logs (`/ecs/traffic-vision`, 7-day retention)
+  - **Cost-Control Automation:** Use [scripts/aws_stop.ps1](scripts/aws_stop.ps1) to scale down/remove compute & ALB (`$0.00/hr` idle) and [scripts/aws_start.ps1](scripts/aws_start.ps1) to bring the stack back online on the same HTTPS URL. See [docs/aws_deployment.md](docs/aws_deployment.md) and [docs/architecture.md](docs/architecture.md).
 - **Known Limitations:**
   - Single-frame camera snapshots (`st.camera_input`) and post-upload video processing only; no continuous live streaming.
   - Small/distant objects account for `125/187` false negatives on the test split at `640px`.

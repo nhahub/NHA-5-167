@@ -123,8 +123,9 @@ Delete resources in reverse order so no billable ALB, NAT Gateway, or ECS tasks 
 4. **ECR Repository:** Delete repository `traffic-vision` (check "Force delete" to remove pushed images).
 5. **CloudWatch Logs:** Delete log group `/ecs/traffic-vision`.
 
-## 8. Deployed CloudFront HTTPS & Cost-Control Scripts
+## 8. Deployed CloudFront HTTPS, Fargate Sizing & Cost-Control Scripts
 
-- **Live HTTPS Endpoint:** `https://dkogcu074pqv6.cloudfront.net` (Amazon CloudFront with `redirect-to-https`, `Managed-CachingDisabled`, and `Managed-AllViewer` forwarding to `traffic-vision-alb` + ECS Fargate `1 vCPU / 4 GB`).
-- **Pause Compute & ALB (`$0.00/hr` idle):** Run `.\scripts\aws_stop.ps1` (removes the ECS service, ALB, and Target Group while preserving ECR and CloudFront).
-- **Resume on Same HTTPS URL (~3 min):** Run `.\scripts\aws_start.ps1` (recreates Target Group, ALB, syncs CloudFront origin, and starts ECS Fargate).
+- **Live HTTPS Endpoint:** `https://dkogcu074pqv6.cloudfront.net` (Amazon CloudFront distribution `E2PSWTER91QHPS` with `redirect-to-https`, `Managed-CachingDisabled`, and `Managed-AllViewer` for Streamlit WebSockets, forwarding HTTP `:80` to `traffic-vision-alb`).
+- **Deployed Fargate & Network Config (`us-east-1`):** `traffic-vision-task` runs on **1 vCPU / 4 GB RAM** (`appuser` non-root in `Dockerfile`), built via **AWS CodeBuild** (`BUILD_GENERAL1_SMALL`) to **Amazon ECR** (`scanOnPush=true`), behind `traffic-vision-alb-sg` (`TCP 80`) -> `traffic-vision-ecs-sg` (`TCP 8501` from ALB only) with `/ecs/traffic-vision` CloudWatch Logs (`7-day` retention).
+- **Pause Compute & ALB (`$0.00/hr` idle):** Run `powershell -ExecutionPolicy Bypass -File .\scripts\aws_stop.ps1` (removes the ECS service, ALB, and Target Group while preserving ECR and CloudFront).
+- **Resume on Same HTTPS URL (~3–5 min):** Run `powershell -ExecutionPolicy Bypass -File .\scripts\aws_start.ps1` (recreates Target Group with sticky sessions, ALB, syncs CloudFront origin, and starts ECS Fargate).

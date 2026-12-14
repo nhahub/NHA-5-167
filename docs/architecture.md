@@ -32,7 +32,7 @@ flowchart LR
     subgraph UI["Streamlit Operations Dashboard (app/streamlit_app.py)"]
         OV["Overview & Class Distribution"]
         AN["Analyze (Image / Video / Batch)"]
-        CAM["Camera / Video Processing"]
+        CAM["Camera Snapshot (1-Frame)"]
         EV["Evaluation & Error Analysis"]
         DM["Dataset & Model Registry"]
         DOC["Documentation & Limitations"]
@@ -48,17 +48,21 @@ flowchart LR
     YOLO --> Eval --> UI
 ```
 
-## 2. AWS Target Deployment Architecture (ECR + ECS)
+## 2. AWS Cloud Deployment Architecture (CloudFront + ALB + ECS Fargate + ECR)
 
 ```mermaid
 flowchart TB
-    DEV["Developer / CI Workstation<br/>docker build & push"] --> ECR["Amazon ECR<br/>Container Registry"]
-    ECR --> ECS["Amazon ECS Service<br/>(Fargate CPU Demo or EC2 GPU)"]
-    ALB["Application Load Balancer<br/>HTTPS / HTTP :80 -> :8501<br/>Health Check: /_stcore/health"] --> ECS
-    ECS --> CW["Amazon CloudWatch Logs<br/>(/ecs/traffic-vision)"]
-    ECS -. "Optional persistent exports" .-> S3["Amazon S3<br/>(Optional; ephemeral container tmp by default)"]
-    IAM["IAM Task Execution Role<br/>(ECR Pull + CloudWatch Logs)"] --> ECS
+    USR["User Browser<br/>HTTPS :443"] --> CF["Amazon CloudFront (HTTPS)<br/>redirect-to-https • CachingDisabled • AllViewer<br/>https://dkogcu074pqv6.cloudfront.net"]
+    CF -->|HTTP :80| ALB["Application Load Balancer<br/>Sticky Sessions (lb_cookie)<br/>Health Check: GET /_stcore/health"]
+    ALB -->|TCP :8501 only from alb-sg| ECS["Amazon ECS Fargate Service<br/>1 vCPU / 4 GB RAM • appuser (non-root)<br/>Port 8501"]
+    CB["AWS CodeBuild (Temporary)<br/>BUILD_GENERAL1_SMALL + Docker"] -->|docker push| ECR["Amazon ECR<br/>traffic-vision:latest (scanOnPush)"]
+    ECR -->|Pull Image| ECS
+    IAM["IAM Role: ecsTaskExecutionRole<br/>(ECR Pull + CloudWatch Logs)"] --> ECS
+    ECS --> CW["Amazon CloudWatch Logs<br/>/ecs/traffic-vision (7-day retention)"]
 ```
+
+- **Deployed AWS Stack (`us-east-1`):** Amazon CloudFront (`E2PSWTER91QHPS`) provides HTTPS termination and WebSocket pass-through in front of `traffic-vision-alb` (with sticky sessions enabled for Streamlit), routing exclusively on port `8501` (`traffic-vision-ecs-sg`) to `traffic-vision-service` (`1 vCPU / 4 GB` Fargate).
+- **Cost-Control Automation:** [scripts/aws_stop.ps1](../scripts/aws_stop.ps1) removes the ECS service, ALB, and Target Group (`$0.00/hr` idle while keeping ECR & CloudFront), and [scripts/aws_start.ps1](../scripts/aws_start.ps1) recreates them and syncs CloudFront automatically.
 
 ## 3. Design Principles
 
