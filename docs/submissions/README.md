@@ -24,7 +24,7 @@ Project: **Traffic & Safety Vision — Traffic and Safety Object Detection Syste
 
 ## Presentation & Infographic Deliverables
 
-- [Final Project Presentation — 12-Slide Deck (PPTX)](../../presentation/Traffic_Safety_Vision_Presentation.pptx)
+- [Final Project Presentation — 20-Slide Deck (PPTX)](../../presentation/Traffic_Safety_Vision_Presentation..pptx)
 - [One-Slide Project Infographic (2560x1440 PNG)](../../infographic/Traffic_Safety_Vision_Infographic.png) · [Infographic README](../../infographic/README.md)
 
 ## Repository & Cloud Evidence
